@@ -207,8 +207,9 @@ class LateTest {
 class TodayTest {
     @Test fun countsDownToTheNextPrayerAndOrdersTheRows() {
         val view = Today.view(ordinary, placed, at("2026-12-06T14:15"))!!
-        assertEquals(Prayer.MAGHRIB, view.next.prayer)
-        assertEquals(Prayer.ASR, view.current?.prayer)
+        // The fixture's Asr is 2:53 pm: at 2:15 pm Dhuhr is current and Asr is next.
+        assertEquals(Prayer.ASR, view.next.prayer)
+        assertEquals(Prayer.DHUHR, view.current?.prayer)
         assertEquals(view.rows.map { it.at }.sorted(), view.rows.map { it.at })
         assertEquals(5, Today.view(ordinary, placed.copy(showSunrise = false), at("2026-12-06T14:15"))!!.rows.size)
     }

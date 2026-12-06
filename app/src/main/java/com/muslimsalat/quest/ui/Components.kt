@@ -53,7 +53,6 @@ fun Page(title: String, onBack: (() -> Unit)?, foot: (@Composable () -> Unit)? =
 }
 
 @Composable
-@Composable
 fun Card(content: @Composable () -> Unit) {
     val p = palette
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(p.card).border(BorderStroke(1.dp, p.line), RoundedCornerShape(16.dp))) { content() }

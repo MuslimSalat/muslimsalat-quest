@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -105,7 +106,7 @@ fun ClockBody(face: ClockFace, banner: @Composable () -> Unit, onQibla: () -> Un
         val p = palette
         val bgColor = p.bg
         Column(Modifier.fillMaxSize().background(bgColor)) {
-            if (wide) Large(face, banner, onQibla, onSettings, maxHeight) else Compact(face, banner, onQibla, onSettings, maxWidth, maxHeight)
+            if (wide) Large(face, banner, onQibla, onSettings, this@BoxWithConstraints.maxHeight) else Compact(face, banner, onQibla, onSettings, this@BoxWithConstraints.maxWidth, this@BoxWithConstraints.maxHeight)
         }
     }
 }
@@ -135,7 +136,7 @@ private fun TextButtonBox(text: String, onClick: () -> Unit) {
 }
 
 @Composable
-private fun Compact(face: ClockFace, banner: @Composable () -> Unit, onQibla: () -> Unit, onSettings: () -> Unit, w: Dp, h: Dp) {
+private fun ColumnScope.Compact(face: ClockFace, banner: @Composable () -> Unit, onQibla: () -> Unit, onSettings: () -> Unit, w: Dp, h: Dp) {
     val p = palette
     Header(face, onQibla, onSettings, false)
     Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {

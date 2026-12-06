@@ -22,7 +22,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.ResourcesCompat
+import androidx.core.content.res.ResourcesCompat
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -89,7 +90,7 @@ fun Astrolabe(
         )
         Box(Modifier.size(size * 0.62f).alpha(0.95f).then(Modifier), contentAlignment = Alignment.Center) {
             Canvas(Modifier.fillMaxSize()) {
-                drawCircle(Brush.radialGradient(listOf(Color(0xF70B112E), Color(0xD10B112E), Color.Transparent), center, this.size.minDimension / 2))
+                drawCircle(Brush.radialGradient(listOf(Color(0xF70B112E), Color(0xD10B112E), Color.Transparent), this.center, this.size.minDimension / 2), this.size.minDimension / 2)
             }
         }
         Canvas(Modifier.size(size)) {
@@ -122,15 +123,16 @@ private fun DrawScope.limb(arabic: Typeface?) {
         val p = polar(268f, d)
         var rot = ((d % 360) + 360) % 360
         if (rot in 90f..270f) rot -= 180
-        drawContext.canvas.save()
-        drawContext.canvas.rotate(rot, p.x, p.y)
-        drawContext.canvas.nativeCanvas.drawText(arabicNumber(if (h == 0) 24 else h), p.x, p.y + 5f, paint)
-        drawContext.canvas.restore()
+        drawContext.canvas.nativeCanvas.apply {
+            save()
+            rotate(rot, p.x, p.y)
+            drawText(arabicNumber(if (h == 0) 24 else h), p.x, p.y + 5f, paint)
+            restore()
+        }
     }
     drawCircle(Color(0xFF5A3E0C), 261f, style = Stroke(2f))
 }
 
-private fun Color.toArgb(): Int = androidx.compose.ui.graphics.toArgb(this)
 
 private fun DrawScope.plate(rise: Float, dusk: Float) {
     drawCircle(Brush.radialGradient(listOf(Color(0xFF34458F), Color(0xFF1A2452), Color(0xFF0A0F29)), Offset(0f, -80f), 330f), 230f)
