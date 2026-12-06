@@ -29,7 +29,7 @@ What Meta Quest allows for a placed prayer clock. "Unverified" means it needs a 
 - `SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM` appear on neither the
   [prohibited](https://developers.meta.com/horizon/resources/permissions-prohibited/) nor the
   [review](https://developers.meta.com/horizon/resources/permissions-review-required/) list.
-  **Alarm reliability while closed, asleep or off-head is unverified**; Meta documents nothing.
+  **Alarm reliability while closed, asleep or off-head is unverified**; No Meta page on it was found.
 - Review required: `POST_NOTIFICATIONS` (Meta says to use dashboard User Notifications, which are server-sent),
   `RECEIVE_BOOT_COMPLETED`, `WAKE_LOCK`.
 - Prohibited: `ACCESS_NOTIFICATION_POLICY` (no DND break-through), `ACCESS_BACKGROUND_LOCATION`,

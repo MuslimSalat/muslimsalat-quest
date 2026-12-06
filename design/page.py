@@ -300,13 +300,13 @@ def limits():
         ["Can the app place itself, or know its wall?", "No. A window app has no say in where it goes and cannot tell where it is. On a desk it floats; snapping is to walls.", tag("doc")],
         ["Window sizes", f"320 × 500 dp at the smallest, 1600 × 960 at the largest. {a('feat', 'Platform features')}.", tag("doc")],
         ["Sound while another app is in front", f"Background audio with system media controls is a supported pattern. {a('feat', 'Platform features')}. How it behaves over a game or film is untested.", tag("doc") + " " + tag("test")],
-        ["Alarms while the window is closed", f"Standard Android exact alarms; the exact-alarm permissions are on neither the {a('ban', 'prohibited')} nor the {a('rev', 'review')} list. Meta documents nothing about how reliably they fire.", tag("test")],
+        ["Alarms while the window is closed", f"Standard Android exact alarms; the exact-alarm permissions are on neither the {a('ban', 'prohibited')} nor the {a('rev', 'review')} list. We found no Meta page saying how reliably they fire.", tag("test")],
         ["Headset asleep, off your head, or powered off", "Promise nothing. A powered-off Quest cannot ring. A sleeping one may or may not run an alarm, and its speakers sit by your ears. Late alerts are not played.", tag("test")],
         ["After a restart", f"Alarms must be set again at start-up, which needs a permission Meta {a('rev', 'reviews')} (we explain it at submission).", tag("doc")],
         ["Pop-up notifications", f"Meta asks apps to use its own dashboard messages and {a('rev', 'reviews')} the notification permission; those are server messages and cannot time a prayer offline. See question 3.", tag("doc") + " " + tag("test")],
         ["Do Not Disturb override", f"{a('ban', 'Prohibited')}. We always follow the headset's setting; there is no break-through switch.", tag("doc")],
         ["Location", f"Wi-Fi location only, only while the app is in use; {a('loc', 'no GPS, no background location')}. We ask for approximate location. A move is noticed when the app opens.", tag("doc")],
-        ["Compass", f"No usable north. {a('head', 'A third-party library reports')} no magnetometer or heading for window apps; Meta publishes no compass API.", tag("news") + " " + tag("test")],
+        ["Compass", f"No usable north. {a('head', 'A third-party library reports')} no magnetometer or heading for window apps; we found no Meta compass API.", tag("news") + " " + tag("test")],
         ["Store requirements", f"Target Android 14 (API 34), declare supported headsets, keep the launch screen out of recents. {a('man', 'Manifest rules')}.", tag("doc")],
     ]
     return table(["Question", "What we found (6 December 2026)", "How sure"], rows_)
