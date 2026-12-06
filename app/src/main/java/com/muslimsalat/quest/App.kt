@@ -9,6 +9,7 @@ import com.muslimsalat.quest.data.Repository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 val Context.app: App get() = applicationContext as App
 
@@ -23,6 +24,7 @@ class App : Application() {
         scheduler = AlarmScheduler(this)
         repo = Repository(this, scope, onChange = ::changed)
         RefreshWorker.daily(this)
+        scope.launch { com.muslimsalat.quest.store.Tips.settleOld(this@App, scope) }
     }
 
     /** Brings the alarms in line with the saved state. */

@@ -1,6 +1,9 @@
 package com.muslimsalat.quest.ui
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -8,6 +11,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -27,7 +31,10 @@ import com.muslimsalat.quest.core.ThemeChoice
 import com.muslimsalat.quest.core.TimeFormat
 import com.muslimsalat.quest.data.AppState
 import com.muslimsalat.quest.data.Method
+import com.muslimsalat.quest.store.Tip
+import com.muslimsalat.quest.store.TipResult
 import com.muslimsalat.quest.store.Tips
+import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
 
@@ -183,9 +190,34 @@ fun AboutScreen(back: () -> Unit, go: (Screen) -> Unit) {
 
 @Composable
 fun SupportScreen(back: () -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var tips by remember { mutableStateOf<List<Tip>?>(null) }
+    var result by remember { mutableStateOf<TipResult?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { tips = Tips.load(context, context.app.scope) }
+    if (result == TipResult.Thanks) {
+        Page("Thank you", back, foot = { GoldButton("Done", onClick = back) }) {
+            Text("Your support helps keep MuslimSalat free. JazakAllahu khayran.", color = palette.ink)
+        }
+        return
+    }
     Page("Support MuslimSalat", back) {
         Text("MuslimSalat is free, with no ads, and we hope to keep it that way.", color = palette.ink)
         Text("If it helps you pray on time, you can optionally support its upkeep and improvement.", color = palette.ink)
+        tips?.chunked(2)?.forEach { pair ->
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                pair.forEach { tip ->
+                    Box(Modifier.weight(1f)) {
+                        GoldButton(tip.price ?: tip.planned, enabled = tip.price != null && !busy) {
+                            busy = true
+                            scope.launch { result = Tips.give(tip.sku); busy = false }
+                        }
+                    }
+                }
+            }
+        }
+        if (result == TipResult.Failed) Note("The purchase did not go through. You can try again.", warn = true)
         Text("Your support is entirely optional. Every feature stays free whether or not you contribute.", color = palette.muted)
     }
 }
