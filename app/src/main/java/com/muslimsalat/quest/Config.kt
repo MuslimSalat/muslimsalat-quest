@@ -15,12 +15,15 @@ object Config {
     val TIP_PRODUCTS = listOf("tip3" to "$2.99", "tip10" to "$9.99", "tip25" to "$24.99", "tip50" to "$49.99")
         .map { (suffix, label) -> "com.muslimsalat.quest.$suffix" to label }
 
-    val ADHAN = R.raw.adhan
-
-    /** The slot for a Fajr recording with "as-salatu khayrun min an-nawm"; until one is supplied, the same adhan. */
-    val ADHAN_FAJR = R.raw.adhan
+    /** A recording in res/raw and the part of it that is played. [endMs] null: to the end. */
+    class Clip(val res: Int, val startMs: Long, val endMs: Long?)
 
     /** adhan.mp3 begins with almost nine seconds of silence and ends in silence. */
-    const val ADHAN_START_MS = 8_800L
-    const val ADHAN_END_MS = 211_800L
+    private val STANDARD = Clip(R.raw.adhan, 8_800L, 211_800L)
+
+    /** Fajr's own recording, with "as-salatu khayrun min an-nawm" (SPEC section 3); already trimmed. */
+    private val FAJR = Clip(R.raw.adhan_fajr, 0L, null)
+
+    fun clip(recording: com.muslimsalat.quest.core.Recording): Clip =
+        if (recording == com.muslimsalat.quest.core.Recording.FAJR) FAJR else STANDARD
 }

@@ -3,6 +3,8 @@
 A prayer clock you place in your room (on a wall, over a desk) in mixed reality. It counts down to the next prayer and
 calls the adhan while the headset is awake. It follows the shared spec in [`../SPEC.md`](../SPEC.md), especially §8 and §9.
 
+**Fajr adhan (6 December 2026):** the Fajr prayer plays its own recording (`res/raw/adhan_fajr.mp3`, with "as-salatu khayrun min an-nawm"); every other prayer keeps the standard `adhan.mp3`. The Suhoor and Imsak chimes and reminders are not adhans. See `docs/AUDIO.md`.
+
 **Status (6 December 2026): design approved; app partly built. The debug APK has started once on an emulator; nothing has run on a headset.**
 
 Built and checked: the core rules (times, time zones, alerts, Ramadan, Iftar de-dup, late alerts, updates, Qibla and sun

@@ -28,6 +28,7 @@ import com.muslimsalat.quest.R
 import com.muslimsalat.quest.app
 import com.muslimsalat.quest.core.AlarmEvent
 import com.muslimsalat.quest.core.Prayer
+import com.muslimsalat.quest.core.recording
 import com.muslimsalat.quest.ui.MainActivity
 import com.muslimsalat.quest.ui.Words
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -123,21 +124,29 @@ class AdhanService : MediaSessionService() {
         val item = if (chime) {
             MediaItem.Builder().setUri(Uri.parse("android.resource://$packageName/${R.raw.chime}"))
         } else {
-            // The recording starts with almost nine seconds of silence and ends in silence.
-            MediaItem.Builder().setUri(Uri.parse("android.resource://$packageName/${if (event.prayer == Prayer.FAJR) Config.ADHAN_FAJR else Config.ADHAN}"))
-                .setClippingConfiguration(
-                    MediaItem.ClippingConfiguration.Builder()
-                        .setStartPositionMs(Config.ADHAN_START_MS).setEndPositionMs(Config.ADHAN_END_MS).build(),
-                )
+            // The standard recording starts with almost nine seconds of silence and ends in silence.
+            val clip = Config.clip(event.recording())
+            val clipping = MediaItem.ClippingConfiguration.Builder().setStartPositionMs(clip.startMs)
+            clip.endMs?.let { clipping.setEndPositionMs(it) }
+            MediaItem.Builder().setUri(Uri.parse("android.resource://$packageName/${clip.res}"))
+                .setClippingConfiguration(clipping.build())
         }.setMediaMetadata(MediaMetadata.Builder().setTitle(title).setArtist(state.data?.meta?.city).build()).build()
         player.volume = state.settings.adhanVolume
         player.setMediaItem(item)
         player.prepare()
-        val length = if (chime) 4_000L else Config.ADHAN_END_MS - Config.ADHAN_START_MS
+        val length = if (chime) 4_000L else Config.clip(event.recording()).let { (it.endMs ?: durationOf(it.res)) - it.startMs }
         AdhanState.playing.value = Playing(event, SystemClock.elapsedRealtime(), length, chime)
         player.play()
         return START_NOT_STICKY
     }
+
+    /** The length of a recording in res/raw, for the progress bar. */
+    private fun durationOf(res: Int): Long = runCatching {
+        android.media.MediaMetadataRetriever().use { r ->
+            resources.openRawResourceFd(res).use { fd -> r.setDataSource(fd.fileDescriptor, fd.startOffset, fd.length) }
+            r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)!!.toLong()
+        }
+    }.getOrDefault(180_000L)
 
     private fun end(finished: Boolean) {
         val event = current

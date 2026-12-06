@@ -16,6 +16,8 @@ import com.muslimsalat.quest.core.ParseResult
 import com.muslimsalat.quest.core.Prayer
 import com.muslimsalat.quest.core.Qibla
 import com.muslimsalat.quest.core.Ramadan
+import com.muslimsalat.quest.core.Recording
+import com.muslimsalat.quest.core.recording
 import com.muslimsalat.quest.core.RowType
 import com.muslimsalat.quest.core.SavedPlace
 import com.muslimsalat.quest.core.Schedule
@@ -135,6 +137,18 @@ class ScheduleTest {
         assertEquals(5, reminders.size)
         assertTrue(reminders.all { it.mode == AlertMode.SILENT })
         assertEquals(at("2026-12-06T12:09"), reminders.first { it.prayer == Prayer.DHUHR }.at)
+    }
+
+    @Test fun onlyTheFajrPrayerPlaysTheFajrRecording() {
+        val plain = dayOf(ordinary, placed.copy(reminderMinutes = 10), "2026-12-06")
+        for (e in plain) {
+            val expected = if (e.kind == EventKind.PRAYER && e.prayer == Prayer.FAJR) Recording.FAJR else Recording.STANDARD
+            assertEquals("${e.id}", expected, e.recording())
+        }
+        assertEquals(1, plain.count { it.recording() == Recording.FAJR })
+        // The Suhoor and Imsak chimes belong to Fajr's date but are not the adhan.
+        val chimes = dayOf(ramadan, placed, "2027-02-19").filter { it.kind == EventKind.SUHOOR || it.kind == EventKind.IMSAK }
+        assertTrue(chimes.isNotEmpty() && chimes.all { it.recording() == Recording.STANDARD })
     }
 
     @Test fun fridayDhuhrIsJumuah() {
