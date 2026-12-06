@@ -13,9 +13,10 @@ Drafts for the user to review; nothing has been entered in the dashboard or uplo
 - App entry created in the Noora Labs dashboard: "MuslimSalat: Prayer Times", Meta Horizon Store, draft submission v1.
   App ID `1544356938751981` (an identifier, not a secret). `questAppId` in `gradle.properties` stays empty until the
   tip add-ons exist, so tips stay hidden in the meantime.
-- Signed release build exists: `app/build/outputs/apk/standard/release/app-standard-release.apk` (11.4 MB, R8 on,
-  signed with the key in `~/.ms-signing/quest/`). Upload dialog is open to the ALPHA channel (never LIVE); the
-  automation tool caps uploads at 10.4 MB, so the file must be picked by hand in the dialog ("choose file on your device").
-- Not done, and why: build not uploaded yet (see above); the release build has not been seen running (emulator too slow
+- Signed release build uploaded to the ALPHA channel (not LIVE) on 6 December 2026, draft. The release APK from Gradle is
+  11.4 MB; the dashboard tool limit is 10.4 MB, so the uploaded copy has `classes.dex` deflated, is re-aligned and
+  re-signed with the same key (same certificate, 9.7 MB). Meta rejected the first build for `READ_PHONE_STATE`, added by the
+  Meta Platform SDK; the manifest now removes it and the two storage permissions the SDK also adds.
+- Not done, and why: the release build has not been seen running (emulator too slow
   under host load); no privacy policy address yet (https://muslimsalat.com/privacy is not a page); no real screenshots;
   age-group self-certification, Data Use Checkup and submit are not done (the checkup needs an uploaded build).
