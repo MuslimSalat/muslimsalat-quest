@@ -3,7 +3,15 @@
 A prayer clock you place in your room (on a wall, over a desk) in mixed reality. It counts down to the next prayer and
 calls the adhan while the headset is awake. It follows the shared spec in [`../SPEC.md`](../SPEC.md), especially §8 and §9.
 
-**Status (6 December 2026): design approved; the app is being built. Nothing has run on a real headset.**
+**Status (6 December 2026): design approved; app partly built. Nothing has run on a headset or an emulator yet.**
+
+Built and checked: the core rules (times, time zones, alerts, Ramadan, Iftar de-dup, late alerts, updates, Qibla and sun
+maths) with 31 passing unit tests, and a debug APK that compiles with the astrolabe and simple clock faces, settings,
+location, first run, alerts, the Media3 adhan service, tips (Meta Platform SDK, hidden until the app ID is set) and the
+Qibla bearing screen. **Not yet done:** running on an emulator (it needs about 7.2 GB of free disk and the Mac had less),
+checking screenshots, the see-through Qibla flavor (`seethrough`; the 1.0 flavor `standard` has none), website
+translations, store art and listing. Build and test: `./gradlew :app:testStandardDebugUnitTest :app:assembleStandardDebug`.
+Core rules were adapted from the sibling Android app (`../android`, read-only source).
 
 - Mockups, platform limits and decisions: https://claude.ai/artifact/1k3pLBRJjpiqoYBU2UxznA
 - Platform research with sources: [docs/RESEARCH.md](docs/RESEARCH.md)
