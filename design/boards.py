@@ -1,5 +1,6 @@
 """Every board of the design, grouped into sections."""
 from ui import *
+import astro
 from scenes import placed, ROOMS, bar
 
 
@@ -8,31 +9,43 @@ def b(bid, title, note_, html, w, h):
 
 
 # ---------------------------------------------------------------- 1. placed clock
+JKT_HIJRI = "١٢ رمضان ١٤٤٨"
+
+
+def _jkt_eve_large():
+    return large(JKT_EVE, "Fasting ends in", "", "0:41", ":50", "Iftar · Maghrib 6:18 pm", "Friday 19 February",
+                 "12 Ramadan 1448", "Jakarta", "Kemenag Indonesia", "Ramadan · day 12", hijri_ar=JKT_HIJRI)
+
+
+def _jkt_dawn_compact():
+    return compact(JKT_DAWN, "Suhoor reminder in", "0:09", ":20", "Imsak 4:31 · Fajr 4:41", "Jakarta",
+                   "Kemenag Indonesia", "Ramadan 12 · Friday", rise="5:55")
+
+
 def clock_section():
-    wall_normal = placed("pass", "wall", large(), 1024, 640, 0.66, 400, 90)
-    wall_ram = placed("virtual", "wall", large(JKT_EVE, "Fasting ends in", "Iftar · Maghrib", "0:41", ":50", "at 6:18 pm",
-                      "Friday 19 February", "12 Ramadan 1448", "Jakarta", "Kemenag Indonesia",
-                      "Ramadan 12"), 1024, 640, 0.66, 430, 80)
-    desk_ram = placed("pass", "desk", compact(JKT_DAWN, "Suhoor reminder in", "0:09", ":20", "Imsak 4:31 · Fajr 4:41",
-                      "Jakarta", "Kemenag Indonesia", "Ramadan 12 · Friday"), 320, 500, 0.82, 850, 90)
-    desk_normal = placed("virtual", "desk", compact(), 320, 500, 0.82, 900, 90)
+    wall_normal = placed("pass", "wall", large(), 1024, 640, 0.66, 400, 80)
+    wall_ram = placed("virtual", "wall", _jkt_eve_large(), 1024, 640, 0.66, 430, 70)
+    desk_ram = placed("pass", "desk", _jkt_dawn_compact(), 320, 500, 0.84, 850, 84)
+    desk_normal = placed("virtual", "desk", compact(), 320, 500, 0.84, 900, 84)
     return [
-        b("wall-day", "Large, on a wall, passthrough", "An ordinary Sunday in London. Next prayer is the hero; Dhuhr (the current one) is gold; past times are dimmed. The bar under the window is drawn by Horizon OS.", wall_normal, 1280, 720),
-        b("desk-ramadan", "Compact, over a desk, passthrough, Ramadan", "Before dawn in Jakarta: Suhoor reminder, Imsak and Fajr each have a row, and Maghrib is labelled Iftar. Horizon OS snaps windows to walls only, so a desk clock floats just above the desk.", desk_ram, 1280, 720),
-        b("wall-ramadan", "Large, on a wall, virtual room, Ramadan", "Friday evening: Dhuhr reads Jumu'ah, and the countdown is to Iftar. One alert at Maghrib, never two.", wall_ram, 1280, 720),
-        b("desk-day", "Compact, over a desk, virtual room", "The same window looks the same in passthrough and in a virtual home: an opaque navy card, so it stays readable over anything.", desk_normal, 1280, 720),
+        b("wall-day", "Astrolabe, on a wall, passthrough", "An ordinary Sunday in London. The instrument is a 24-hour dial, noon at the top: the gold band is the prayer you are in (Dhuhr), the ringed bead is the next one (Asr), and the rule carries the sun to the present time. The countdown sits at its heart.", wall_normal, 1280, 720),
+        b("desk-ramadan", "Astrolabe, over a desk, passthrough, Ramadan", "Before dawn in Jakarta: a crescent rides the rule at night, Suhoor reminder and Imsak get small beads of their own. Horizon OS snaps windows to walls only, so a desk clock floats just above the desk.", desk_ram, 1280, 720),
+        b("wall-ramadan", "Astrolabe, on a wall, virtual room, Ramadan", "Friday evening: Dhuhr reads Jumu'ah, and the countdown is to Iftar. One alert at Maghrib, never two.", wall_ram, 1280, 720),
+        b("desk-day", "Astrolabe, over a desk, virtual room", "The same window looks the same in passthrough and in a virtual home. The window itself has a solid navy back, so it stays readable over anything.", desk_normal, 1280, 720),
     ]
 
 
 def size_section():
     return [
-        b("size-large", "Large: 1024 × 640", "For a wall, read from 2 to 3 metres. The countdown is set in 184 dp type.", large(), 1024, 640),
-        b("size-compact", "Compact: 320 × 500", "The smallest window Horizon OS allows. For a desk or beside a window.", compact(), 320, 500),
+        b("size-large", "Astrolabe, large: 1024 × 640 (default)", "For a wall. The astrolabe is 530 dp across with the countdown inside it; today's times beside it carry their Arabic names.", large(), 1024, 640),
+        b("size-compact", "Astrolabe, compact: 320 × 500 (default)", "The smallest window Horizon OS allows. For a desk or beside a window.", compact(), 320, 500),
         b("size-compact-ldn-ram", "Compact, Ramadan in London", "London's API gives Imsak equal to Fajr, so there is one row, \"Fajr · suhoor ends\", and one alert (open question, same on every app).",
-          compact(LDN_DAWN, "Suhoor reminder in", "0:12", ":05", "Suhoor ends at Fajr, 5:27 am", "London", LONDON, "Ramadan 12 · Friday"), 320, 500),
-        b("size-compact-light", "Compact, light theme", "Display › Theme: System, Light or Dark.", compact(theme="light"), 320, 500),
+          compact(LDN_DAWN, "Suhoor reminder in", "0:12", ":05", "Suhoor ends at 5:27 am", "London", LONDON, "Ramadan 12 · Friday"), 320, 500),
+        b("size-compact-light", "Compact, light theme", "Display › Theme: System, Light or Dark. The brass and the night sky keep their colours.", compact(theme="light"), 320, 500),
         b("size-large-ram", "Large, Ramadan before dawn", "Seven rows. The window's own size decides the layout: drag a corner and it switches.",
-          large(JKT_DAWN, "Next", "Suhoor reminder", "0:09", ":20", "Imsak 4:31, stop eating soon · Fajr 4:41 ends suhoor", "Friday 19 February", "12 Ramadan 1448", "Jakarta", "Kemenag Indonesia", "Ramadan 12"), 1024, 640),
+          large(JKT_DAWN, "Suhoor reminder in", "", "0:09", ":20", "Imsak 4:31 · Fajr 4:41", "Friday 19 February", "12 Ramadan 1448", "Jakarta", "Kemenag Indonesia", "Ramadan · day 12", hijri_ar=JKT_HIJRI, rise="5:55"), 1024, 640),
+        b("size-simple-large", "Simple face, large (option)", "Display › Face: Simple. The plain clock, with the biggest countdown (184 dp) for reading from the far side of a room.", large_simple(), 1024, 640),
+        b("size-simple-compact", "Simple face, compact (option)", "Same times, alerts and rules; only the face changes.", compact_simple(), 320, 500),
     ]
 
 
@@ -41,10 +54,10 @@ def _step(n, title, text, art):
 
 
 def place_section():
-    mini = '<div class="mini"><b></b><i></i><i></i><i></i></div>'
+    mini = '<div class="mini"><b></b><i></i><i></i></div>'
     a1 = f'<div class="s1">{mini}<div class="grabdemo">{bar(120)}</div><span class="handic">{ic("hand", 46, 1.4)}</span></div>'
     a2 = f'<div class="s2"><div class="wallline"></div>{mini}<div class="snap"></div></div>'
-    a3 = f'<div class="s3">{mini}<div class="corner"></div><div class="mini big"><b></b><i></i></div></div>'
+    a3 = f'<div class="s3">{mini}<div class="corner"></div><div class="mini big"><b></b><i></i><i></i></div></div>'
     return [
         b("place-1", "1. Grab", "", _step("1", "Grab the bar under the clock", "Pinch or hold the trigger on the handle and carry the window.", a1), 400, 460),
         b("place-2", "2. Put it on a wall", "", _step("2", "Push it against a wall", "It snaps flat to the wall. For a desk, leave it floating just above.", a2), 400, 460),
@@ -61,15 +74,15 @@ def place_section():
 # ---------------------------------------------------------------- 2. adhan and notifications
 def _adhan_compact(name="Asr", time="1:37 pm", arabic="حَيَّ عَلَى ٱلصَّلَاة", place="London", pos="0:42"):
     return panel(320, 500, f'''<div class="adh"><span class="lab">It is time for</span><span class="pname">{name}</span><span class="sub">{time} · {place}</span>
-<span class="arch"><span class="arabic">{arabic}</span></span>
-<div class="prog"><i style="width:21%"></i></div><div class="ptimes"><span>{pos}</span><span>3:21</span></div>
+<div class="adhastro">{astro.adhan(212, arabic, .21)}</div>
+<div class="ptimes"><span>{pos}</span><span>3:21</span></div>
 {button("Stop adhan", "primary stopb", "stop")}<small class="hint">or tap anywhere</small></div>''', "dark", "adhan")
 
 
 def _adhan_large():
-    return panel(1024, 640, f'''<div class="adhl"><div class="lleft"><div class="ram">{ic("moon", 18)}<span>Ramadan 12</span></div><span class="lab">It is time to break your fast</span><span class="pname xl">Iftar · Maghrib</span><span class="sub">6:18 pm · Jakarta</span>
-<div class="prog"><i style="width:21%"></i></div><div class="ptimes"><span>0:42</span><span>3:21</span></div>{button("Stop adhan", "primary stopb", "stop")}<small class="hint">or tap anywhere</small></div>
-<div class="lright2"><span class="arch big"><span class="arabic">ٱللَّهُ أَكْبَر</span></span></div></div>''', "dark", "adhan")
+    return panel(1024, 640, f'''<div class="adhl"><div class="lart">{astro.adhan(500, "ٱللَّهُ أَكْبَر", .21)}</div>
+<div class="lside"><div class="ram">{ic("moon", 18)}<span>Ramadan · day 12</span></div><span class="lab">It is time to break your fast</span><span class="pname xl">Iftar · Maghrib</span><span class="sub">6:18 pm · Jakarta</span>
+<div class="ptimes"><span>0:42</span><span>3:21</span></div>{button("Stop adhan", "primary stopb", "stop")}<small class="hint">or tap anywhere</small></div></div>''', "dark", "adhan")
 
 
 def _toast(title, text, action="Stop", extra=""):
@@ -100,15 +113,17 @@ def _notes():
 def adhan_section():
     missed = banner("quiet", "headset", "While your Quest was asleep", "Dhuhr 11:57 am and Asr 1:37 pm passed. No adhan is played late.", close=True)
     return [
-        b("adhan-compact", "Adhan playing, compact", "The window turns into the adhan with one big Stop. Any tap on the window stops it. The recording's 9 silent seconds are trimmed, so it runs 3:21.", _adhan_compact(), 320, 500),
+        b("adhan-compact", "Adhan playing, compact", "The window turns into the adhan with one big Stop; the astrolabe's band fills as the recording plays. Any tap on the window stops it. The recording's 9 silent seconds are trimmed, so it runs 3:21.", _adhan_compact(), 320, 500),
         b("adhan-fajr", "Fajr", "The Fajr adhan needs \"as-salatu khayrun min an-nawm\". Only one recording exists today; there is a slot for a Fajr recording.", _adhan_compact("Fajr", "6:05 am", "حَيَّ عَلَى ٱلْفَلَاح"), 320, 500),
         b("adhan-large", "Iftar = Maghrib, large", "In Ramadan the one Maghrib adhan is the Iftar alert.", _adhan_large(), 1024, 640),
         b("adhan-over-app", "While you are in another app", "The adhan plays as background audio, with a system pop-up and system media controls to stop it. Horizon OS draws both; their exact look, and whether they appear over a game, need a real headset.", _over_app(), 1280, 720),
         b("notifications", "Notifications", "Chime, silent and reminder alerts. Suhoor and Imsak never play an adhan.", _notes(), 560, 620),
         b("missed", "After the headset was asleep", "If an alert comes due more than 5 minutes late (the headset slept or was off), nothing plays; the clock says what passed.",
-          compact(top=missed, label="Maghrib in", big="2:10", small=":00", sub="Maghrib at 3:55 pm",
-                  data=[("dhuhr", "Dhuhr", "11:57", "past", "adhan"), ("asr", "Asr", "1:37", "now", "adhan"), ("maghrib", "Maghrib", "3:55", "next", "adhan"), ("isha", "Isha", "5:33", "", "adhan")]), 320, 500),
+          compact(top=missed, label="Maghrib in", big="1:40", small=":00", sub="at 3:55 pm", data=AFTER_ASR), 320, 500),
     ]
+
+
+AFTER_ASR = [(k, n, t, {"dhuhr": "past", "asr": "now", "maghrib": "next", "fajr": "past", "rise": "past"}.get(k, ""), m) for k, n, t, _, m in DAY]
 
 
 # ---------------------------------------------------------------- 3. first run
@@ -129,7 +144,7 @@ def first_section():
         b("first-1", "Welcome", "Step 1 of 3.", s1, 400, 640),
         b("first-2", "Location", "Step 2. Never blocks: refusing goes straight to search.", s2, 400, 640),
         b("first-2b", "Quest's own question", "Approximate location only. Drawn by Horizon OS.", dlg, 400, 640),
-        b("first-3", "Alerts", "Step 3. Vibrate is left out: a window app has nothing on a Quest to vibrate.", s3, 400, 640),
+        b("first-3", "Alerts", "Step 3. Vibrate is left out: the headset has no vibration motor, and controllers are usually asleep when an alert comes.", s3, 400, 640),
         b("first-done", "Summary", "Method and Asr stay automatic unless changed. Next comes the placing guide.", done, 400, 640),
     ]
 
@@ -153,9 +168,17 @@ def search_section():
 
 
 # ---------------------------------------------------------------- 5. settings
+def _root(theme="dark", look="Dark"):
+    return screen("Settings", card(item("Location", "London", "pin"), item("Calculation method", "My mosque", "qibla"), item("Asr", "As the mosque", "clock"), item("Alerts", "Adhan", "adhan"))
+                  + card(item("Ramadan", "Automatic", "moon"), item("Display", f"Astrolabe · {look}", "sliders"), item("General", "English", "info"))
+                  + card(item("About", "1.0.0", "heart")), theme=theme)
+
+
+def _face(name, art, on):
+    return f'<div class="face{" on" if on else ""}"><div class="fthumb"><div>{art}</div></div><b>{name}</b></div>'
+
+
 def settings_section():
-    root = screen("Settings", card(item("Location", "London", "pin"), item("Calculation method", "My mosque", "qibla"), item("Asr", "As the mosque", "clock"), item("Alerts", "Adhan", "adhan"))
-                  + card(item("Ramadan", "Automatic", "moon"), item("Display", "12 h · Dark", "sliders"), item("General", "English", "info")))
     method = screen("Calculation method", card(item("Automatic: my local mosque", sel=True, sub="Regent's Park Mosque (London Central Mosque) · recommended"))
                     + group("Or choose one") + card(item("Muslim World League", sel=False), item("Moonsighting Committee Worldwide", sel=False), item("East London Mosque", sel=False), item("Umm Al-Qura University, Makkah", sel=False))
                     + note("Choosing one replaces your local mosque's timetable. Automatic is always one tap away."))
@@ -167,59 +190,104 @@ def settings_section():
     ram = screen("Ramadan", note("Turns on and off by itself from the Hijri date.", "moon") + group("Suhoor reminder, before Imsak") + seg(["Off", "15", "30", "45", "60"], "30")
                  + card(toggle("Imsak alert", True, "Chime. Never an adhan."))
                  + group("Hijri date adjustment") + seg(["−2", "−1", "0", "+1", "+2"], "0") + '<p class="small">Today: 26 Jumada II 1448. Change it if your mosque\'s moon sighting differs.</p>')
-    disp = screen("Display", group("Time") + seg(["12 hour", "24 hour"], "12 hour") + group("Theme") + seg(["System", "Light", "Dark"], "Dark")
-                  + group("Clock") + card(toggle("Show seconds", True), toggle("Show sunrise", True), toggle("Hide buttons when not touched", True, "Qibla and Settings fade after 10 s")))
-    gen = screen("General", card(item("Language", "System"), item("How alerts work on Quest", "", "headset"), item("Placing the clock", "", "pin"))
-                 + group("About") + card(item("MuslimSalat for Quest", "1.0.0", "", False), item("Privacy", "", "info"), item("Credits", "", "info"))
-                 + '<p class="small">No account, ads or tracking. Times from muslimsalat.com.</p>')
-    light = screen("Settings", card(item("Location", "London", "pin"), item("Calculation method", "My mosque", "qibla"), item("Asr", "As the mosque", "clock"), item("Alerts", "Adhan", "adhan"))
-                   + card(item("Ramadan", "Automatic", "moon"), item("Display", "12 h · Light", "sliders"), item("General", "English", "info")), theme="light")
+    disp = screen("Display", group("Clock face") + '<div class="faces">' + _face("Astrolabe", compact(), True) + _face("Simple", compact_simple(), False) + '</div>'
+                  + seg(["12 hour", "24 hour"], "12 hour") + seg(["System", "Light", "Dark"], "Dark")
+                  + card(toggle("Show seconds", True), toggle("Show sunrise", True), toggle("Hide buttons when idle", True)))
+    gen = screen("General", card(item("Language", "System"), item("How alerts work on Quest", "", "headset"), item("Placing the clock", "", "pin")))
     return [
-        b("set-root", "Settings", "Same sections and order as every MuslimSalat app.", root, 400, 640),
+        b("set-root", "Settings", "Same sections as every MuslimSalat app, with About on its own row.", _root(), 400, 640),
         b("set-method", "Calculation method", "Automatic sends no method to the server.", method, 400, 640),
         b("set-asr", "Asr", "Automatic sends no asr.", asr, 400, 640),
         b("set-alerts", "Alerts", "Per prayer, plus set all. Sunrise offers only Off or Silent notice.", alerts, 400, 640),
         b("set-alert-one", "One prayer's alert", "Opened from the list, or by tapping a row on the clock.", one, 400, 640),
         b("set-ramadan", "Ramadan", "", ram, 400, 640),
-        b("set-display", "Display", "", disp, 400, 640),
-        b("set-general", "General", "No launch-at-login (a Quest app cannot) and no Donate button (Meta's rules).", gen, 400, 640),
-        b("set-light", "Settings, light", "", light, 400, 640),
+        b("set-display", "Display", "Astrolabe is the default face; Simple is one tap away.", disp, 400, 640),
+        b("set-general", "General", "No launch-at-login: a Quest app cannot.", gen, 400, 640),
+        b("set-light", "Settings, light", "", _root("light", "Light"), 400, 640),
+    ]
+
+
+# ---------------------------------------------------------------- support (SPEC §8)
+def _about(support=True):
+    top = card(item("Support MuslimSalat", "", "heart")) if support else ""
+    return screen("About", '<div class="aboutmark"><i class="appicon"></i><b>MuslimSalat for Quest</b><span>Version 1.0.0</span></div>'
+                  + top + card(item("Privacy", "", "info"), item("Credits", "", "info"))
+                  + '<p class="small">No account, ads or tracking. Times from muslimsalat.com.</p>')
+
+
+def _support(off=(), busy="", extra=""):
+    heart = f'<div class="bigheart">{ic("heart", 58, 1.2)}</div>'
+    tips = "".join(f'<span class="tip{" off" if p in off else ""}{" busy" if p == busy else ""}">{p}</span>' for p in ("$2.99", "$9.99", "$24.99", "$49.99"))
+    return screen("", f'<div class="support">{heart}<h3>Support MuslimSalat</h3><p>MuslimSalat is free, with no ads, and we hope to keep it that way.</p>'
+                      f'<p>If it helps you pray on time, you can optionally support its upkeep and improvement.</p><div class="tips">{tips}</div>{extra}'
+                      '<p class="fine">Your support is entirely optional. Every feature stays free whether or not you contribute.</p></div>', back=True)
+
+
+def support_section():
+    thanks = screen("", f'<div class="welcome"><div class="bigheart">{ic("heart", 72, 1.2)}</div><h3>Thank you</h3><p>Your support helps keep MuslimSalat free. JazakAllahu khayran.</p></div>', back=False, foot=button("Done"))
+    return [
+        b("sup-about", "Settings › About", "The only way in. Nothing about money on the clock, the astrolabe, alerts or notifications.", _about(), 400, 640),
+        b("sup-screen", "Support MuslimSalat", "The shared wording. Prices come from the Meta Horizon Store in the buyer's currency; Meta's own purchase sheet handles payment.", _support(), 400, 640),
+        b("sup-partial", "One tip unavailable", "Each button is bound to its own product id. One that fails to load keeps its label, disabled.", _support(off=("$24.99",)), 400, 640),
+        b("sup-pending", "Pending", "", _support(busy="$9.99", extra='<div class="note">' + ic("clock", 18) + '<span>Your purchase is pending. There is nothing else to do.</span></div>'), 400, 640),
+        b("sup-failed", "Failed", "Cancelling says nothing at all.", _support(extra='<div class="note">' + ic("warn", 18) + '<span>The purchase did not go through. You can try again.</span></div>'), 400, 640),
+        b("sup-thanks", "Thank you", "After the purchase is confirmed and finished with the store.", thanks, 400, 640),
+        b("sup-hidden", "No products", "Offline, not set up yet, or switched off (SUPPORT_ENABLED): the row is not there.", _about(False), 400, 640),
     ]
 
 
 # ---------------------------------------------------------------- 6. qibla
 def qibla_section():
-    head = '<div class="qhead"><b>119°</b><span>from true north · 4,794 km to Makkah</span></div>'
-    q1 = screen("Qibla", f'<div class="qwrap">{dial(118.99, 240)}</div>' + head
-                + note("A Quest cannot find north. This dial has north at the top; it does not point into your room.", "warn"),
-                foot=button("Mark it for this room", "secondary", "pin"))
-    q2 = screen("Mark it for this room", '<p class="lead">Stand facing the clock. With your phone\'s compass, which way are you facing?</p>'
-                + '<div class="compassgrid"><span>NW</span><span>N</span><span>NE</span><span>W</span><span class="mid">you</span><span class="on">E</span><span>SW</span><span>S</span><span>SE</span></div>'
-                + '<div class="stepper"><span>−</span><b>90°</b><span>+</span></div>', foot=button("Show the Qibla"))
-    diagram = '''<svg class="plan" viewBox="0 0 320 250" width="320" height="250" role="img" aria-label="Plan of the room from above: face the clock, Qibla is 29 degrees to your right">
-<rect x="20" y="20" width="280" height="12" rx="4" class="wall"/><rect x="118" y="30" width="84" height="12" rx="3" class="clk"/>
-<text x="160" y="62" text-anchor="middle" class="lbl">your clock</text>
-<path d="M160 200V92" class="dash"/>
-<path d="M160 200L214 103" class="ql"/><path d="M214 103l-15 9M214 103l-1 18" class="ql"/>
-<path d="M160 142a58 58 0 0 1 28 7" class="arc"/><text x="178" y="132" class="deg">29°</text>
-<circle cx="160" cy="205" r="15" class="you"/><text x="160" y="240" text-anchor="middle" class="lbl">you</text>
-<rect x="213" y="76" width="22" height="22" class="kb"/><text x="224" y="66" text-anchor="middle" class="lbl">Qibla</text></svg>'''
-    q3 = screen("Qibla in this room", f'<div class="qwrap">{diagram}</div><div class="qhead"><b>29° right</b><span>Face the clock, then turn right.</span></div>'
-                + note("Worked out from the 90° you entered. If you move the clock, mark it again.", "info"),
-                foot=button("Mark again", "secondary") + button("Forget this room", "text"))
+    ahead = astro.mr(0, "right", "Qibla ahead", "Within 5° · one soft tone")
+    near = astro.mr(28, "wrong", "Turn right", "28° off")
+    far = astro.mr(107, "wrong", "Turn right", "107° off")
+    left = astro.mr(-34, "wrong", "Turn left", "34° off")
+    lost = astro.mr(None, "none", "Set Qibla again for this room", "This room is not recognised", foot="", ghost=True, extra='<div class="mrcta">Set Qibla</div>', button_="Close")
+    level = astro.mr(None, "none", "Look straight ahead", "Your head is tipped too far to tell which way you face", ghost=True)
+    panel_ = screen("Qibla", f'<div class="qwrap"><div class="qglow">{dial(118.99, 262)}</div></div><div class="qhead"><b>119°</b><span>from true north · 4,794 km to Makkah</span></div>'
+                    + card(item("This room", "Set today", "check", False, sub="From your phone compass")),
+                    foot=button("Look for the Qibla", "primary", "qibla") + button("Set it again", "text"))
     return [
-        b("qibla-dial", "Qibla", "The website's dial, north up, with the bearing and distance. No live arrow.", q1, 400, 640),
-        b("qibla-mark", "One-time alignment", "The only way a window app can relate Qibla to your room: you tell it one direction you know.", q2, 400, 640),
-        b("qibla-room", "Result", "Words and a plan seen from above, tied to what you entered. It does not follow your head.", q3, 400, 640),
+        b("qibla-right", "Wrong way: turn right", "You see your own room through the headset; only the brass line-work is added. The sight floats ahead with a red arc for the turn left to make, the astrolabe on the floor throws a red beam along the Qibla, and a mihrab stands on that line.", near, 1280, 720),
+        b("qibla-ahead", "Qibla ahead", "Within 5° everything turns green and gold, the sight closes round the mihrab, and a soft tone plays once (with a controller buzz if one is in your hand). It turns red again past 7°, so it does not flicker.", ahead, 1280, 720),
+        b("qibla-left", "Turn left", "", left, 1280, 720),
+        b("qibla-far", "Far off", "When the mihrab is out of view, an edge cue points the shorter way. The scale on the sight turns with your head.", far, 1280, 720),
+        b("qibla-lost", "Room not recognised", "No arrow, beam or mihrab unless the saved anchor is found again. Never a guess.", lost, 1280, 720),
+        b("qibla-level", "Head tipped", "Looking at the floor or ceiling (or in sujud) there is no reliable facing.", level, 1280, 720),
+        b("qibla-panel", "From the clock window", "The Qibla button on the clock: the website's astrolabe with the bearing and distance, and the way into the see-through view.", panel_, 400, 640),
+    ]
+
+
+def qibla_setup_section():
+    def way(icon, title, text, tag=""):
+        t = f'<em>{tag}</em>' if tag else ""
+        return f'<div class="way">{ic(icon, 26)}<span><b>{title}{t}</b><small>{text}</small></span>{ic("right", 18)}</div>'
+    choose = astro.mr_card(f'<div class="gsight">{astro.sight(0, "set", 124)}</div>'
+                           '<h3>Set Qibla for this room</h3><p>A headset cannot find north, so show it once. It is saved to this room.</p>'
+                           + way("qibla", "Phone compass or prayer mat", "Face the Qibla, then confirm", "Recommended")
+                           + way("sun", "Look toward the sun", "Worked out from your time and place")
+                           + way("compass", "Face north", "With any compass you trust")
+                           + '<span class="gbtn text">Cancel</span>')
+    mat = astro.mr_card(f'<div class="gsight">{astro.sight(0, "set", 190)}</div><h3>Face the Qibla</h3><p>Use your phone\'s MuslimSalat compass or your prayer mat. Hold your head level, look straight ahead, then tap.</p><span class="gbtn">This is Qibla</span><span class="gbtn text">Back</span>')
+    sun = astro.mr_card(f'<div class="gsight">{astro.sight(0, "none", 190)}<i class="gsun"></i></div><h3>Turn toward the sun</h3><p>Sun now: 168° from north, 15° up (London, 11:00 am). Turn until it is straight ahead of you, then tap.</p>'
+                        '<div class="gwarn">Do not stare at the sun, and never take the headset off and point its lenses at it.</div><span class="gbtn">The sun is ahead</span><span class="gbtn text">Back</span>')
+    north = astro.mr_card(f'<div class="gsight">{astro.sight(0, "none", 168)}<i class="gnorth">N</i></div><h3>Face north</h3><p>Use a compass you trust, face north with your head level, then tap.</p>'
+                          '<p class="glab">My compass shows</p>' + seg(["Magnetic north", "True north"], "Magnetic north") + '<span class="gbtn">This is north</span><span class="gbtn text">Back</span>')
+    saved = astro.mr_card(f'<div class="gsight">{astro.sight(0, "right", 220)}</div><h3>Saved for this room</h3><p>Next time, the clock\'s Qibla button finds it by itself. If it looks wrong, set it again.</p><span class="gbtn">Done</span><span class="gbtn text">Set it again</span>')
+    return [
+        b("qset-choose", "Three ways", "Floating glass in your room. The sun way is greyed out, with the reason, unless the sun is between 3° and 60° high; the app cannot know whether clouds hide it.", choose, 640, 560),
+        b("qset-mat", "1. Phone compass or prayer mat", "Recommended. The head direction is averaged over the second around your tap.", mat, 640, 560),
+        b("qset-sun", "2. The sun", "The sun's direction is computed on the headset.", sun, 640, 560),
+        b("qset-north", "3. North", "A plain magnetic compass is corrected to true north for your place (up to 20° or more in some countries).", north, 640, 560),
+        b("qset-saved", "Saved", "A spatial anchor holds the direction in this room. Each room is set once.", saved, 640, 560),
     ]
 
 
 # ---------------------------------------------------------------- 7. updates and notices
 def update_section():
-    short = [DAY[2], DAY[3], DAY[4], DAY[5]]
-    u1 = compact(short, top=banner("gold", "download", "Update available", "Version 1.1", "Open store", True))
-    u2 = compact(short, top=banner("warn", "warn", "Please update", "This version has an alert timing bug.", "Update"))
-    u3 = compact(short, top=banner("quiet", "info", "New London timetable", "Regent's Park's 2027 times are in.", "Read", True))
+    u1 = compact(DAY, top=banner("gold", "download", "Update available", "Version 1.1", "Open store", True))
+    u2 = compact(DAY, top=banner("warn", "warn", "Please update", "This version has an alert timing bug.", "Update"))
+    u3 = compact(DAY, top=banner("quiet", "info", "New London timetable", "Regent's Park's 2027 times are in.", "Read", True))
     return [
         b("upd-available", "New version", "Dismissible, once per version. Opens the Meta Horizon Store page.", u1, 320, 500),
         b("upd-required", "Crucial update", "Stays on every launch. Times and alerts keep working.", u2, 320, 500),
@@ -229,12 +297,11 @@ def update_section():
 
 # ---------------------------------------------------------------- 8. offline and errors
 def error_section():
-    short = [DAY[2], DAY[3], DAY[4], DAY[5]]
-    o1 = compact(short, top=banner("quiet", "wifioff", "Offline", "Using saved times. Alerts keep working."))
+    o1 = compact(DAY, top=banner("quiet", "wifioff", "Offline", "Using saved times. Alerts keep working."))
     o2 = screen("", f'<div class="welcome">{ic("wifioff", 46, 1.4)}<h3>Connect once to get your times</h3><p>MuslimSalat needs the internet the first time. After that your alerts work without it.</p></div>', back=False, w=320, h=500, foot=button("Try again") + button("Quest Wi-Fi settings", "secondary"))
     o3 = screen("", f'<div class="welcome">{ic("clock", 46, 1.4)}<h3>No saved times for today</h3><p>The last saved month has ended. Connect to the internet and alerts start again.</p><p class="small">London · Regent\'s Park Mosque</p></div>', back=False, w=320, h=500, foot=button("Try again"))
-    o4 = compact(short, top=banner("warn", "off", "Notifications are off", "The adhan still plays. Pop-ups are hidden.", "Allow", True))
-    o5 = compact(short, top=banner("warn", "clock", "Alerts may be late", "Exact alarms are not allowed.", "Fix"))
+    o4 = compact(DAY, top=banner("warn", "off", "Notifications are off", "The adhan still plays. Pop-ups are hidden.", "Allow", True))
+    o5 = compact(DAY, top=banner("warn", "clock", "Alerts may be late", "Exact alarms are not allowed.", "Fix"))
     return [
         b("err-offline", "Offline", "Monthly times are saved (and the next month near its end, and Ramadan when near).", o1, 320, 500),
         b("err-first-offline", "First start, offline", "", o2, 320, 500),
@@ -247,13 +314,15 @@ def error_section():
 def sections():
     return [
         ("placed", "The placed clock", "Rooms are drawings. Panel sizes, type and colours are the real design.", clock_section()),
-        ("sizes", "Sizes and themes", "One window, two layouts.", size_section()),
-        ("placing", "Placing it", "Shown after first run, and from Settings.", place_section()),
+        ("sizes", "Faces, sizes and themes", "Astrolabe is the main design; the plain clock stays as a choice.", size_section()),
+        ("qibla", "Qibla: see your room, see the way", "A see-through view: your real surroundings with a brass astrolabe drawn over them.", qibla_section()),
+        ("qsetup", "Setting Qibla, once per room", "", qibla_setup_section()),
         ("adhan", "Adhan and notifications", "", adhan_section()),
+        ("placing", "Placing it", "Shown after first run, and from Settings.", place_section()),
         ("first", "First run", "Three steps.", first_section()),
         ("location", "Location search", "", search_section()),
         ("settings", "Settings", "", settings_section()),
-        ("qibla", "Qibla without a compass", "", qibla_section()),
+        ("support", "Support MuslimSalat", "Four optional tips. They unlock nothing.", support_section()),
         ("updates", "Updates and notices", "", update_section()),
         ("errors", "Offline and errors", "", error_section()),
     ]

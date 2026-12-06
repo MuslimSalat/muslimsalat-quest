@@ -1,4 +1,5 @@
 """Pieces of the Quest app UI, drawn as static markup. 1 CSS px = 1 dp on the panel."""
+import astro
 
 ICONS = {
     "adhan": '<path d="M4 9h3l5-4v14l-5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/>',
@@ -21,6 +22,9 @@ ICONS = {
     "close": '<path d="M6 6l12 12M18 6L6 18"/>',
     "download": '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
     "headset": '<path d="M3 11a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v3a3 3 0 0 1-3 3h-2.5L13 14.5h-2L8.500 17H6a3 3 0 0 1-3-3z"/>',
+    "sun": '<circle cx="12" cy="12" r="5"/><path d="M12 2.5a9.500 9.500 0 0 1 9.500 9.500M12 21.500A9.500 9.500 0 0 1 2.500 12"/>',
+    "compass": '<circle cx="12" cy="12" r="9"/><path d="M12 6.500l3 5.500-3 5.500-3-5.500z"/>',
+    "heart": '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/>',
     "hand": '<path d="M9 12V5.500a1.500 1.500 0 0 1 3 0V11m0-1.500a1.500 1.500 0 0 1 3 0V12m0-1a1.500 1.500 0 0 1 3 0v4a6 6 0 0 1-6 6h-1c-2 0-3-.8-4.200-2.400L4 15.500a1.500 1.500 0 0 1 2.300-1.900L9 16"/>',
 }
 
@@ -81,7 +85,7 @@ def banner(kind, icon, title, sub="", action="", close=False):
     return f'<div class="ban {kind}">{ic(icon, 20)}<span class="bt"><b>{title}</b>{s}</span>{a}{c}</div>'
 
 
-def compact(data=DAY, label="Asr in", big="0:38", small=":12", sub="Asr at 1:37 pm", place="London",
+def compact_simple(data=DAY, label="Asr in", big="0:38", small=":12", sub="Asr at 1:37 pm", place="London",
             times=LONDON, ramadan="", top="", foot="", theme="dark", w=320, h=500, cls=""):
     ram = f'<div class="ram">{ic("moon", 15)}<span>{ramadan}</span></div>' if ramadan else ""
     many = " many" if len(data) > 6 else ""
@@ -94,7 +98,7 @@ def compact(data=DAY, label="Asr in", big="0:38", small=":12", sub="Asr at 1:37 
     return panel(w, h, body, theme, f"clock compact{many}{tight} {cls}")
 
 
-def large(data=DAY, label="Next prayer", name="Asr", big="0:38", small=":12", sub="at 1:37 pm",
+def large_simple(data=DAY, label="Next prayer", name="Asr", big="0:38", small=":12", sub="at 1:37 pm",
           date="Sunday 6 December", hijri="26 Jumada II 1448", place="London", times=LONDON, ramadan="",
           top="", theme="dark", w=1024, h=640):
     ram = f'<div class="ram">{ic("moon", 18)}<span>{ramadan}</span></div>' if ramadan else ""
@@ -105,6 +109,50 @@ def large(data=DAY, label="Next prayer", name="Asr", big="0:38", small=":12", su
 {top}<div class="rows">{rows(data)}</div>
 <div class="awake">{ic("headset", 16)}<span>Alerts sound while your Quest is awake</span></div></div>'''
     return panel(w, h, body, theme, "clock large" + many)
+
+
+# ---------- the astrolabe face (default) ----------
+
+def _now(data, big, small):
+    """Present time, worked back from the next row and the countdown shown."""
+    nxt = next(d for d in data if d[3] == "next")
+    h, m = (int(x) for x in big.split(":"))
+    return astro.minutes(nxt[0], nxt[2]) - (h * 60 + m + int(small.strip(":")) / 60)
+
+
+def _arabic(key, name):
+    return astro.ARABIC["jumuah"] if name.startswith("Jumu") else astro.ARABIC[key]
+
+
+def compact(data=DAY, label="Asr in", big="0:38", small=":12", sub="at 1:37 pm", place="London",
+            times=LONDON, ramadan="", top="", foot="", theme="dark", w=320, h=500, cls="", rise=None):
+    many = len(data) > 6
+    size = 214 if top else (254 if many else 270)
+    short = {"Suhoor reminder": "Suhoor rem.", "Iftar · Maghrib": "Iftar", "Fajr · suhoor ends": "Fajr"}
+    cells = "".join(f'<div class="c {s}"><i></i><span>{short.get(n, n)}</span><b>{t}</b></div>' for _, n, t, s, _ in data)
+    foot = foot or f'Times: {times}'
+    ram = f'<small>{ramadan}</small>' if ramadan else ""
+    label = label.replace("Suhoor reminder", "Suhoor alert")
+    body = f"""<div class="chead"><span class="place">{place}{ram}</span><span class="tools">{btn("qibla", "Qibla")}{btn("sliders", "Settings")}</span></div>
+{top}{astro.clock(data, _now(data, big, small), size, label, big, small, sub, rise)}
+<div class="agrid" style="grid-template-rows:repeat({(len(data) + 1) // 2},auto)">{cells}</div>
+<div class="foot">{foot}</div>"""
+    return panel(w, h, body, theme, f"clock acompact{' many' if many else ''} {cls}")
+
+
+def large(data=DAY, label="Asr in", name="", big="0:38", small=":12", sub="at 1:37 pm",
+          date="Sunday 6 December", hijri="26 Jumada II 1448", place="London", times=LONDON, ramadan="",
+          top="", theme="dark", w=1024, h=640, hijri_ar="٢٦ جمادى الآخرة ١٤٤٨", rise=None):
+    ram = f'<div class="ram">{ic("moon", 16)}<span>{ramadan}</span></div>' if ramadan else ""
+    many = " many" if len(data) > 6 else ""
+    items = "".join(
+        f'<div class="r {s} k-{k}"><i></i><span class="en">{n}</span><span class="arabic">{_arabic(k, n)}</span>'
+        f'<span class="am">{ic(m, 16)}</span><b>{t}</b></div>' for k, n, t, s, m in data)
+    body = f"""<div class="aleft">{ram}{astro.clock(data, _now(data, big, small), 530, label, big, small, sub, rise)}</div>
+<div class="aright"><div class="chead"><span class="date"><b>{date}</b><small>{hijri} · {place}</small><small class="arabic">{hijri_ar}</small></span><span class="tools">{btn("qibla", "Qibla")}{btn("sliders", "Settings")}</span></div>
+{top}<div class="arows">{items}</div>
+<div class="afoot"><span>{ic("pin", 15)} Times: {times}</span><span>{ic("headset", 15)} Alerts sound while your Quest is awake</span></div></div>"""
+    return panel(w, h, body, theme, "clock alarge" + many)
 
 
 # ---------- generic screens (400 x 640) ----------

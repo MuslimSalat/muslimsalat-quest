@@ -46,7 +46,44 @@ What Meta Quest allows for a placed prayer clock. "Unverified" means it needs a 
 - No compass: a third-party library
   ([expo-horizon](https://github.com/software-mansion-labs/expo-horizon/blob/main/expo-horizon-location/README.md))
   reports no magnetometer and no orientation sensors for 2D apps. No Meta statement found. A window app also gets no
-  head pose or own position, so it cannot draw an arrow into the room.
+  head pose or own position, so it cannot draw an arrow into the room (see "Knowing which way the wearer faces").
+
+## Knowing which way the wearer faces (Qibla indicator)
+
+- A 2D window gets no head pose. An immersive activity does: Spatial SDK `Scene.getViewerPose()`
+  ([reference](https://developers.meta.com/horizon/reference/spatial-sdk/v0.15.0/com_meta_spatial_runtime_scene/)), with
+  [passthrough](https://developers.meta.com/horizon/documentation/android-apps/spatial-sdk/spatial-sdk-passthrough/)
+  (`scene.enablePassthrough(true)`, skybox hidden).
+- [Hybrid apps](https://developers.meta.com/horizon/documentation/android-apps/spatial-sdk/hybrid-apps-overview/): one APK
+  with a 2D activity (`com.oculus.intent.category.2D`, `VR_HOME_LAUNCHER`, `OVERLAY_LAUNCHER`) and an immersive one
+  (`...category.VR`); `metavr:uses-metavr-sdk minSdkVersion="69" targetSdkVersion="207"`. Panel to immersive:
+  `finishAndRemoveTask()`. Back to Home: `CATEGORY_HOME` intent with `extra_launch_in_home_pending_intent`.
+  **Unverified: whether the clock window comes back to its wall.** Targets API 34.
+- Saving the direction: native OpenXR spatial anchors (`XR_FB_spatial_entity`, `_storage`, `_query`; set STORABLE, save,
+  find by UUID; manifest `com.oculus.permission.USE_ANCHOR_API`)
+  ([persist](https://developers.meta.com/horizon/documentation/native/android/openxr-lsa-persist-content/)). Meta's pages
+  differ on the save call's name (`xrSaveSpaceFB` / `xrSaveSpacesMETA`): check the headers.
+- Spatial SDK 0.15.0 has `SpatialFeature.registerRequiredOpenXRExtensions()`
+  ([reference](https://developers.meta.com/horizon/reference/spatial-sdk/v0.15.0/com_meta_spatial_core_spatialfeature/))
+  and experimental `getOpenXrInstanceHandle()`, `getOpenXrSessionHandle()`, `getOpenXrGetInstanceProcAddrHandle()`.
+  So a small JNI file can create, save and locate one anchor per room. **Untested; first thing to prove on a headset.**
+- Fallback: MRUK scene walls ([doc](https://developers.meta.com/horizon/documentation/android-apps/spatial-sdk/spatial-sdk-mruk/)):
+  needs Space Setup and the `USE_SCENE` runtime permission; store the angle relative to a wall UUID.
+- Sun setup: azimuth computed on device; offered between 3° and 60° altitude (proposal). London 6 December 11:00:
+  azimuth 168°, altitude 15°. North setup: magnetic declination needs the World Magnetic Model (NOAA, public domain).
+
+## Tips (SPEC §8) and age group
+
+- [Platform SDK IAP](https://developers.meta.com/horizon/documentation/android-apps/ps-iap/) (Meta recommends it over the
+  Billing Compatibility SDK for an app with no Play Billing code): `getProductsBySku`, `launchCheckoutFlow`,
+  `getViewerPurchases`, `consumePurchase`. Unconsumed consumables are refunded after 3 days.
+- Data Use Checkup must request **User ID** and **In-app purchases and/or downloadable content**; without it buying fails
+  even for test users. An APK must be uploaded first.
+- [Add-ons](https://developers.meta.com/horizon/resources/add-ons-setup/): SKU letters, digits, periods, dashes,
+  underscores; paid ones need a financial account and linked payee.
+- [Age group](https://developers.meta.com/horizon/resources/age-groups/): only Mixed ages must integrate Get Age Category
+  (within 30 days of self-certification). Teens and adults (13+) need not.
+- Testing: Meta test users and Meta's published test cards only.
 
 ## Store and packaging
 

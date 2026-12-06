@@ -1,4 +1,6 @@
 """Drawn rooms for the "placed clock" boards (illustrations, not headset captures). 1280 x 720."""
+import itertools
+import re
 
 
 def _passthrough_wall():
@@ -49,8 +51,18 @@ def _virtual_desk():
 </svg>'''
 
 
-ROOMS = {("pass", "wall"): _passthrough_wall, ("pass", "desk"): _passthrough_desk,
-         ("virtual", "wall"): _virtual_wall, ("virtual", "desk"): _virtual_desk}
+_uid = itertools.count(1)
+
+
+def _unique(draw):
+    def room():
+        n = next(_uid)
+        return re.sub(r'(id="|url\(#)([a-z]+)', lambda m: f"{m.group(1)}{m.group(2)}_{n}", draw())
+    return room
+
+
+ROOMS = {k: _unique(v) for k, v in ((("pass", "wall"), _passthrough_wall), (("pass", "desk"), _passthrough_desk),
+                                    (("virtual", "wall"), _virtual_wall), (("virtual", "desk"), _virtual_desk))}
 
 
 def bar(w):
