@@ -1,4 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MuslimSalat</string>
+
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Sunrise</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+    <string name="prayer_jumuah">Jumu\'ah</string>
+    <string name="prayer_iftar">Iftar — Maghrib</string>
+
+    <string name="channel_adhan">Adhan</string>
+    <string name="channel_chime">Chime</string>
+    <string name="channel_silent">Silent notices</string>
+    <string name="channel_reminders">Reminders</string>
+    <string name="channel_ramadan">Ramadan</string>
+    <string name="channel_info">Information</string>
+
+    <string name="title_prayer_at">%1$s · %2$s</string>
+    <string name="title_prayer_in">%1$s in %2$d minutes</string>
+    <string name="text_prayer_is_at">%1$s is at %2$s.</string>
+    <string name="title_suhoor">Suhoor reminder</string>
+    <string name="text_suhoor_imsak">Imsak at %1$s, Fajr at %2$s.</string>
+    <string name="text_suhoor_fajr">Fajr at %1$s ends suhoor.</string>
+    <string name="title_imsak">Imsak · stop eating soon</string>
+    <string name="text_imsak">Fajr at %1$s ends suhoor.</string>
+    <string name="title_adhan_playing">Adhan · %1$s</string>
+    <string name="text_adhan_playing">The adhan is playing.</string>
+    <string name="text_dnd">Do Not Disturb is on, so the adhan did not play.</string>
+    <string name="title_open_app">Please open MuslimSalat</string>
+    <string name="text_times_running_out">Saved times run out in 3 days. Connect to the internet.</string>
+    <string name="stop">Stop</string>
+    <string name="play_now">Play now</string>
 </resources>
