@@ -247,7 +247,8 @@ private fun DrawScope.rule(nowMinutes: Float, night: Boolean, bead: Boolean = fa
 fun CountdownCore(label: String, big: String, small: String, sub: String, size: androidx.compose.ui.unit.Dp) {
     val s = size.value
     Text(label.uppercase(), color = Color(0xFFF2D58C), fontSize = maxOf(12f, s * .043f).sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp, textAlign = TextAlign.Center)
-    Text(big, color = Color(0xFFFFE19A), fontFamily = Fraunces, fontWeight = FontWeight.SemiBold, fontSize = (s * .235f).sp, lineHeight = (s * .235f).sp)
+    val bigSize = com.muslimsalat.quest.core.CountdownFit.fontSize(s, big)
+    Text(big, color = Color(0xFFFFE19A), fontFamily = Fraunces, fontWeight = FontWeight.SemiBold, fontSize = bigSize.sp, lineHeight = bigSize.sp, maxLines = 1, softWrap = false)
     if (small.isNotEmpty()) Text(small, color = Color(0xFFE8B83A), fontFamily = Fraunces, fontWeight = FontWeight.SemiBold, fontSize = (s * .085f).sp)
     Text(sub, color = Color(0xFFDDE2F3), fontSize = maxOf(11f, s * .037f).sp, textAlign = TextAlign.Center)
 }
