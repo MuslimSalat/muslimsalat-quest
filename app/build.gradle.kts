@@ -15,7 +15,7 @@ android {
         minSdk = 32
         // Hybrid 2D and immersive apps must target 34 on the Meta Horizon Store.
         targetSdk = 34
-        versionCode = 1
+        versionCode = 2
         versionName = "1.0.0"
 
         // For testing against a local server or fixture: -PapiBase=http://10.0.2.2:8080 -PappsUrl=...
