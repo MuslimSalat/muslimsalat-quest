@@ -30,8 +30,7 @@ Drafts for the user to review; nothing has been entered in the dashboard or uplo
   changed. They were made by seeding London into the app's saved settings (`adb root`, `shared_prefs/muslimsalat.xml`)
   because typing into the emulator under host load was unreliable.
 - Sharing preferences (Sharing Terms) confirmed on the submission.
-- Data Use Checkup: User ID requested. The data-handling form is filled and saved as a draft: no data processors, entity
-  "Noora Labs Ltd", United Kingdom, no national-security requests, policies "None of the above". Not submitted: the last
-  step is the certification checkbox ("I certify compliance with all applicable Meta terms and policies"), which the
-  harness blocked; the user ticks it and presses "Submit for Review" in the checkup dialog.
-- Not done: the Data Use Checkup certification and submit (above), then "Submit for Review" on the submission.
+- Data Use Checkup: User ID requested; form answered for Noora Labs Ltd, United Kingdom (no data processors, no
+  national-security requests, policies "None of the above"). Submitted by the user on 7 December 2026; status "Under Review".
+- **Submitted for review on 7 December 2026** (submission v1, build 1.0.0 code 2). Status "Submitted". Next: wait for Meta's
+  decision; if it comes back with questions, answer from `listing.md` and `privacy-policy.md`.
