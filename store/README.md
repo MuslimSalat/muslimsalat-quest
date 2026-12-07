@@ -29,5 +29,9 @@ Drafts for the user to review; nothing has been entered in the dashboard or uplo
   emulator's status bar and home indicator were painted over with the plain background next to them; nothing else was
   changed. They were made by seeding London into the app's saved settings (`adb root`, `shared_prefs/muslimsalat.xml`)
   because typing into the emulator under host load was unreliable.
-- Not done, and why: the Data Use Checkup (the data-use agreement checkbox) and the Sharing Terms confirmation are the
-  user's to tick; "Submit for Review" is the user's to press.
+- Sharing preferences (Sharing Terms) confirmed on the submission.
+- Data Use Checkup: User ID requested. The data-handling form is filled and saved as a draft: no data processors, entity
+  "Noora Labs Ltd", United Kingdom, no national-security requests, policies "None of the above". Not submitted: the last
+  step is the certification checkbox ("I certify compliance with all applicable Meta terms and policies"), which the
+  harness blocked; the user ticks it and presses "Submit for Review" in the checkup dialog.
+- Not done: the Data Use Checkup certification and submit (above), then "Submit for Review" on the submission.
