@@ -13,14 +13,21 @@ Drafts for the user to review; nothing has been entered in the dashboard or uplo
 - App entry created in the Noora Labs dashboard: "MuslimSalat: Prayer Times", Meta Horizon Store, draft submission v1.
   App ID `1544356938751981` (an identifier, not a secret). `questAppId` in `gradle.properties` stays empty until the
   tip add-ons exist, so tips stay hidden in the meantime.
-- Signed release build uploaded to the ALPHA channel (not LIVE) on 6 December 2026, draft. The release APK from Gradle is
-  11.4 MB; the dashboard tool limit is 10.4 MB, so the uploaded copy has `classes.dex` deflated, is re-aligned and
-  re-signed with the same key (same certificate, 9.7 MB). Meta rejected the first build for `READ_PHONE_STATE`, added by the
-  Meta Platform SDK; the manifest now removes it and the two storage permissions the SDK also adds.
+- Build: version code 1 was uploaded first (ALPHA), then replaced by **version code 2** (1.0.0), uploaded straight to the
+  Production channel as a draft and attached to the submission. Code 2 has the countdown fix (the big countdown wrapped onto
+  two lines in the large layout). The Gradle APK is 11.4 MB and the dashboard upload tool limit is 10.4 MB, so the uploaded
+  copy has `classes.dex` deflated, is re-aligned and re-signed with the same key (same certificate, 9.7 MB). Meta rejected the
+  first build for `READ_PHONE_STATE`, added by the Meta Platform SDK; the manifest now removes it and the two storage permissions.
+  Selecting a new build on the submission's Build tab clears the ads answer, the permission reasons and the age-group
+  confirmation; they were filled in again.
 - Also done in the dashboard: privacy URL (https://muslimsalat.com/privacy), age group 13+ self-certified and confirmed,
   IARC content rating (Everyone / PEGI 3, all "No"; country of origin set to United Kingdom from the Mac's timezone, check it),
   pricing (Full release, Free app), name/descriptions, category, specs, details, covers (landscape, square, portrait, hero)
   and icon. The build was pushed to the Production channel as a draft and attached to the submission; reviewer notes saved.
   The square and portrait covers are the landscape art padded with `sips` (`build.mjs` could not start headless Chrome).
-- Not done, and why: five real 2560x1440 screenshots (the emulator is very slow under host load); the Data Use Checkup
-  (the data-use agreement checkbox and the Sharing Terms confirmation are the user's to tick); "Submit for Review".
+- Screenshots: five real 2560x1440 captures from the emulator (London, Quest-sized window), in `art/screenshots/`. The
+  emulator's status bar and home indicator were painted over with the plain background next to them; nothing else was
+  changed. They were made by seeding London into the app's saved settings (`adb root`, `shared_prefs/muslimsalat.xml`)
+  because typing into the emulator under host load was unreliable.
+- Not done, and why: the Data Use Checkup (the data-use agreement checkbox) and the Sharing Terms confirmation are the
+  user's to tick; "Submit for Review" is the user's to press.
