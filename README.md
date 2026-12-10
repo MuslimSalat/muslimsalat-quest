@@ -144,6 +144,6 @@ Some boards show the see-through Qibla, which isn't in the app yet.
 
 ## License
 
-The code is licensed under [Apache 2.0](LICENSE). The fonts in `app/src/main/res/font` (Amiri, Fraunces, Inter) are under the SIL Open Font License; see [`docs/licenses/Fraunces-OFL.txt`](docs/licenses/Fraunces-OFL.txt). The adhan recordings aren't covered by the Apache license.
+The code is licensed under [Apache 2.0](LICENSE). The fonts in `app/src/main/res/font` (Amiri, Fraunces, Inter) are under the SIL Open Font License; see [`docs/licenses/`](docs/licenses). The adhan recordings aren't covered by the Apache license.
 
 The MuslimSalat name and logo aren't covered by the license either. Please use a different name for your own builds.
